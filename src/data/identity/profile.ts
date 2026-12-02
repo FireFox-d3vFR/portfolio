@@ -1,3 +1,10 @@
+export const profile = {
+  name: 'Jonathan Maquenhem',
+  jobTitle: 'Développeur Full Stack',
+  description:
+    'Développeur Full Stack, curieux des besoins métier, du DevOps et de l’intégration. Découvrez mon parcours et mes contributions.',
+};
+
 export const availabilityStates = {
   available: {
     label: 'Disponible pour de nouvelles opportunités',

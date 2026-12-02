@@ -94,15 +94,13 @@ const { kind = '' } = Astro.props;
   <div class="relative grid h-44 place-items-center overflow-hidden bg-accent" aria-hidden="true">
     <PolygonLeaf class="absolute top-4 right-5 h-12 w-9 rotate-45 text-bark/25" />
     <div class="grid place-items-center transition-transform duration-500 group-hover:scale-110">
-      {[0, 1, 2, 3].map((r) => (
-        <span
-          class="absolute rounded-full border-[6px]"
-          style={{
-            width: 130 - r * 30 + 'px',
-            height: 130 - r * 30 + 'px',
-            borderColor: r % 2 ? 'var(--background)' : 'var(--primary)',
-          }}
-        ></span>
+      {[
+        'size-[130px] border-primary',
+        'size-[100px] border-background',
+        'size-[70px] border-primary',
+        'size-[40px] border-background',
+      ].map((ring) => (
+        <span class:list={['absolute rounded-full border-[6px]', ring]}></span>
       ))}
       <span class="relative h-3 w-3 rounded-full bg-ink"></span>
     </div>

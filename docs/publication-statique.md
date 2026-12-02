@@ -5,7 +5,15 @@
 - Astro génère uniquement des fichiers statiques dans `dist/`.
 - Node 24.x, dépendances verrouillées par `package-lock.json`.
 - Vercel : preset Astro, commande `npm run build`, dossier `dist`. Pas d’adaptateur serveur, de fonction ni de base de données.
-- `vercel.json` définit aussi trois en-têtes simples : types MIME stricts, référent limité entre origines et désactivation des permissions caméra/micro/géolocalisation.
+- `vercel.json` configure les types MIME stricts, le référent limité entre origines, les permissions caméra/micro/géolocalisation, la protection anti-iframe et la CSP.
+
+## En-têtes de sécurité
+
+Vercel envoie `X-Frame-Options: DENY` et une CSP avec `frame-ancestors 'none'`, y compris pour la 404. Les scripts, feuilles de styles, images et polices des pages viennent de la même origine. Vercel Analytics utilise également cette origine en production. Les liens externes et les téléchargements restent des navigations ordinaires.
+
+Une empreinte SHA-256 autorise le script du layout qui restaure la palette avant le premier affichage. Les styles calculés à partir des données (pistes du parcours, logos, disponibilités et masque du renard) sont compilés dans `/portfolio-data.css`. Le filtre du parcours ajuste ensuite les propriétés CSS via l’API du navigateur. Les planches SVG autonomes d’AMTTA, d’Enjo et du cabinet d’ostéopathie embarquent des PNG. La planche du portfolio embarque aussi ses polices WOFF2 et son propre bloc de styles. Leurs réponses HTTP autorisent ces ressources embarquées aux chemins concernés.
+
+Le build vérifie les empreintes du script de palette et du bloc de styles de la planche dans les fichiers compilés. Si un bloc change, examiner la modification avant de reporter son empreinte dans `vercel.json`. Une nouvelle origine ou un nouveau code intégré doit être vérifié dans un navigateur avec les en-têtes HTTP effectifs. `astro preview` sert les fichiers compilés. Une Preview Vercel permet de contrôler les règles réellement appliquées par le CDN.
 
 ## Adresse publique et indexation
 
@@ -15,7 +23,7 @@ En local, copier `.env.example` vers `.env` puis modifier `SITE_URL` si besoin ;
 
 Dans Vercel, conserver l’exposition des variables système activée. Pour un domaine personnel, définir `SITE_URL=https://le-domaine-choisi.fr` dans l’environnement de production puis reconstruire le site. L’URL ne doit contenir ni chemin ni identifiant.
 
-Les balises canoniques et l’image de partage utilisent cette adresse. Le sitemap référence l’accueil, l’identité et les informations du site ; la 404 est exclue. Sans adresse publique, aucun domaine fictif ni `localhost` n’est inscrit dans ces métadonnées et les pages restent en `noindex`. Les builds Vercel `preview` sont également en `noindex`, même quand le domaine de production est connu.
+Les balises canoniques et l’image de partage utilisent cette adresse. Sur l’accueil, elle identifie aussi le site, la page de profil et la personne dans le JSON-LD. Les coordonnées sociales et les compétences proviennent des mêmes données que celles affichées. Le graphe est omis quand le domaine public est inconnu. Le sitemap référence l’accueil, l’identité et les informations du site ; la 404 est exclue. Sans adresse publique, aucun domaine fictif ni `localhost` n’est inscrit dans ces métadonnées et les pages restent en `noindex`. Les builds Vercel `preview` sont également en `noindex`, même quand le domaine de production est connu.
 
 La carte de partage `public/partage.png` mesure 1200 × 630 pixels et reprend le logo et les couleurs du portfolio. La page 404 dispose des mêmes préférences d’affichage et d’un retour à l’accueil.
 

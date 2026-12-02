@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import { loadEnv } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
+import { verifyCspHashes } from './verify-csp.mjs';
 
 // Astro évalue sa configuration avant de charger les fichiers .env.
 const localEnv = loadEnv(process.env.NODE_ENV || 'production', process.cwd(), 'SITE_URL');
@@ -13,5 +14,6 @@ const site = publicAddress
 export default defineConfig({
   site,
   output: 'static',
-  vite: { plugins: [tailwindcss()] },
+  integrations: [{ name: 'verify-csp', hooks: { 'astro:build:done': verifyCspHashes } }],
+  vite: { plugins: [tailwindcss()], build: { assetsInlineLimit: 0 } },
 });

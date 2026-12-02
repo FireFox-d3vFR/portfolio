@@ -12,18 +12,18 @@ import SeasonSelector from '../components/navigation/SeasonSelector.astro';
 import AvailabilityBadge from '../components/identity/AvailabilityBadge.astro';
 import { availabilityStates, type AvailabilityStatus } from '../data/identity/profile';
 const colors = [
-  ['Fond', '--background'],
-  ['Surface', '--card'],
-  ['Accent', '--primary'],
-  ['Texte', '--foreground'],
-  ['Soutien', '--bark'],
-  ['Badges', '--secondary'],
-  ['Fond contrasté', '--ink'],
-  ['Carte contrastée', '--ink-surface'],
-  ['Texte sur fond contrasté', '--ink-foreground'],
-  ['Texte secondaire contrasté', '--ink-muted'],
-  ['Contours des cartes', '--ink-border'],
-  ['Accent sur fond contrasté', '--primary-on-ink'],
+  ['Fond', 'bg-(--background)'],
+  ['Surface', 'bg-(--card)'],
+  ['Accent', 'bg-(--primary)'],
+  ['Texte', 'bg-(--foreground)'],
+  ['Soutien', 'bg-(--bark)'],
+  ['Badges', 'bg-(--secondary)'],
+  ['Fond contrasté', 'bg-(--ink)'],
+  ['Carte contrastée', 'bg-(--ink-surface)'],
+  ['Texte sur fond contrasté', 'bg-(--ink-foreground)'],
+  ['Texte secondaire contrasté', 'bg-(--ink-muted)'],
+  ['Contours des cartes', 'bg-(--ink-border)'],
+  ['Accent sur fond contrasté', 'bg-(--primary-on-ink)'],
 ];
 ---
 
@@ -31,6 +31,7 @@ const colors = [
   title="Identité visuelle — Jonathan Maquenhem"
   description="Mon travail graphique autour du renard, des couleurs d’automne et des paysages polygonaux, décliné au fil des saisons."
 >
+  <link slot="head" rel="stylesheet" href="/portfolio-data.css" />
   <IdentityNavigation />
   <main id="contenu" tabindex="-1" class="secondary-copy mx-auto max-w-6xl px-5 py-16">
     <div class="identity-introduction">
@@ -173,9 +174,9 @@ const colors = [
         plus visibles. Les empreintes suivent elles aussi la couleur de saison.
       </p>
       <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {colors.map(([label, token]) => (
+        {colors.map(([label, background]) => (
           <article class="overflow-hidden rounded-lg border bg-card">
-            <div class="h-28 border-b" style={'background:var(' + token + ')'}></div>
+            <div class:list={['h-28 border-b', background]}></div>
             <div class="p-4">
               <h2 class="text-lg">{label}</h2>
             </div>

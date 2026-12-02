@@ -65,7 +65,7 @@ const { rows, count } = getJourneyLayout(ENTRIES);
       </p>
     </div>
     <div class="mt-12 min-w-0 xl:mt-0">
-      <ol id="journey-graph" class="git-graph" style={'--lanes:' + Math.max(count, 1)}>
+      <ol id="journey-graph" class="git-graph" data-lanes={Math.max(count, 1)}>
         <li
           data-journey-now
           class="git-now font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground"
@@ -86,14 +86,12 @@ const { rows, count } = getJourneyLayout(ENTRIES);
               {lines.map((line) => (
                 <span
                   class={'git-line cat-' + line.category + (line.capped ? ' is-capped' : '')}
-                  style={'--lane:' + line.lane + ';--cap-progress:' + line.capProgress}
+                  data-lane={line.lane}
+                  data-cap-progress={line.capped ? line.capProgress : undefined}
                 ></span>
               ))}
               {upward && (
-                <span
-                  class={'git-line git-line-up cat-' + entry.category}
-                  style={'--lane:' + lane}
-                ></span>
+                <span class={'git-line git-line-up cat-' + entry.category} data-lane={lane}></span>
               )}
               <span
                 class={
@@ -102,7 +100,7 @@ const { rows, count } = getJourneyLayout(ENTRIES);
                   (entry.end === entry.start ? ' is-point' : '') +
                   (!entry.end ? ' is-ongoing' : '')
                 }
-                style={'--lane:' + lane}
+                data-lane={lane}
               ></span>
             </div>
             <button
