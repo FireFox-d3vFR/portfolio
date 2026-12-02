@@ -18,17 +18,7 @@ const imageWidths = logo
   : [];
 ---
 
-<div
-  class="project-cover"
-  aria-hidden="true"
-  style={{
-    '--logo-modal-scale': settings?.modalScale ?? 1,
-    '--logo-width': (settings?.gridWidth ?? 240) + 'px',
-    '--logo-height': (settings?.gridHeight ?? 144) + 'px',
-    '--logo-list-padding': (settings?.listPadding ?? 8) + 'px',
-    '--logo-mobile-padding': (settings?.mobilePadding ?? 4) + 'px',
-  }}
->
+<div class="project-cover" aria-hidden="true" data-project-logo={id}>
   {id === 'azor' ? (
     <div class="project-logo-frame">
       <img

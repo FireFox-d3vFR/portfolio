@@ -19,9 +19,9 @@ const options = [
   },
 ];
 const backgrounds = [
-  { label: 'Orange', background: '#BA4A12', foreground: '#FFF9EE', darkLine: false },
-  { label: 'Noir', background: '#171717', foreground: '#FFF9EE', darkLine: false },
-  { label: 'Blanc', background: '#FFFFFF', foreground: '#171717', darkLine: true },
+  { label: 'Orange', colors: 'bg-[#BA4A12] text-[#FFF9EE]', darkLine: false },
+  { label: 'Noir', colors: 'bg-[#171717] text-[#FFF9EE]', darkLine: false },
+  { label: 'Blanc', colors: 'bg-[#FFFFFF] text-[#171717]', darkLine: true },
 ];
 ---
 
@@ -41,10 +41,7 @@ const backgrounds = [
         <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{option.description}</p>
         <div class="mt-5 grid grid-cols-1 gap-2 min-[360px]:grid-cols-3 sm:gap-3">
           {backgrounds.map((bg) => (
-            <div
-              class="rounded-lg border p-2"
-              style={{ background: bg.background, color: bg.foreground }}
-            >
+            <div class:list={['rounded-lg border p-2', bg.colors]}>
               <p class="text-center font-mono text-[10px]">{bg.label}</p>
               {option.id === 'tail' && bg.label === 'Noir' && (
                 <span class="mt-1 block text-center text-[9px]">Version utilisée</span>
@@ -57,8 +54,7 @@ const backgrounds = [
                 sizes="64px"
                 format="png"
                 alt={option.label + ', fond ' + bg.label.toLowerCase()}
-                class="mx-auto my-4 h-16 w-16"
-                style={bg.darkLine ? 'filter:brightness(0)' : undefined}
+                class:list={['mx-auto my-4 h-16 w-16', bg.darkLine && 'brightness-0']}
               />
               <div class="flex items-end justify-center gap-3">
                 {[16, 32].map((size) => (
@@ -71,7 +67,7 @@ const backgrounds = [
                       sizes={size + 'px'}
                       format="png"
                       alt=""
-                      style={bg.darkLine ? 'filter:brightness(0)' : undefined}
+                      class:list={[bg.darkLine && 'brightness-0']}
                     />
                     <span class="font-mono text-[9px]">{size} px</span>
                   </div>

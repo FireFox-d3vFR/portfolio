@@ -1,0 +1,46 @@
+---
+import { profile } from '../data/identity/profile';
+import { contact } from '../data/site';
+import { skills } from '../data/skills';
+
+interface Props {
+  site: URL;
+}
+const url = new URL('/', Astro.props.site).href;
+const website = { '@id': url + '#website' };
+const person = { '@id': url + '#person' };
+const metadata = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      ...website,
+      url,
+      name: profile.name,
+      inLanguage: 'fr',
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': url + '#profile',
+      url,
+      isPartOf: website,
+      mainEntity: person,
+      inLanguage: 'fr',
+    },
+    {
+      '@type': 'Person',
+      ...person,
+      ...profile,
+      url,
+      sameAs: [contact.linkedin, contact.github],
+      knowsAbout: skills.flatMap(({ items }) => items),
+    },
+  ],
+};
+---
+
+<script
+  type="application/ld+json"
+  is:inline
+  set:html={JSON.stringify(metadata).replace(/</g, '\\u003c')}
+/>

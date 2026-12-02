@@ -1,5 +1,6 @@
 ---
 import BackToTop from '../components/navigation/BackToTop.astro';
+import ProfileMetadata from '../components/ProfileMetadata.astro';
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/navigation/Navigation.astro';
 import Hero from '../components/sections/Hero.astro';
@@ -13,6 +14,10 @@ import { DETAIL_ENTRIES } from '../data/journey/entries';
 ---
 
 <Layout>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="/portfolio-data.css" />
+    {Astro.site && <ProfileMetadata site={Astro.site} />}
+  </Fragment>
   <Navigation />
   <main id="contenu" tabindex="-1">
     <Hero />

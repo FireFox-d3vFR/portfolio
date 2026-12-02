@@ -2,6 +2,7 @@
 import { getImage } from 'astro:assets';
 import Analytics from '@vercel/analytics/astro';
 import ImageViewer from '../components/projects/ImageViewer.astro';
+import { profile } from '../data/identity/profile';
 import { webAnalyticsEnabled } from '../data/site';
 import faviconTailDark from '../assets/brand/favicon-tail-dark.png';
 import { SEASONS_BY_MONTH } from '../lib/seasons';
@@ -28,8 +29,8 @@ interface Props {
 }
 const {
   noindex = false,
-  title = 'Jonathan Maquenhem — Développeur Full Stack',
-  description = 'Développeur Full Stack, curieux des besoins métier, du DevOps et de l’intégration. Découvrez mon parcours et mes contributions.',
+  title = profile.name + ' — ' + profile.jobTitle,
+  description = profile.description,
 } = Astro.props;
 const canonical = Astro.site && !noindex ? new URL(Astro.url.pathname, Astro.site) : undefined;
 const shareImage = Astro.site ? new URL('/partage.png', Astro.site) : undefined;
@@ -48,7 +49,7 @@ const preventIndexing = noindex || !Astro.site || import.meta.env.VERCEL_ENV ===
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
-    <meta property="og:site_name" content="Jonathan Maquenhem" />
+    <meta property="og:site_name" content={profile.name} />
     {preventIndexing && <meta name="robots" content="noindex, follow" />}
     {canonical && <link rel="canonical" href={canonical} />}
     {canonical && <meta property="og:url" content={canonical} />}
@@ -91,6 +92,7 @@ const preventIndexing = noindex || !Astro.site || import.meta.env.VERCEL_ENV ===
           document.documentElement.dataset.appearance = appearance;
       } catch {}
     </script>
+    <slot name="head" />
     <title>{title}</title>
   </head>
   <body>
